@@ -1,0 +1,40 @@
+{
+  "name": "domain-email-enricher-actor",
+  "version": "0.1.0",
+  "description": "Browserless Apify Pay-Per-Event (PPE) & Standby MCP Actor for B2B domain enrichment, passive tech-stack fingerprinting, contact/JSON-LD extraction, and DNS-based email deliverability hygiene (MX/SPF/DMARC).",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "start:dev": "tsx src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "cheerio": "^1.0.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "apify",
+    "actor",
+    "pay-per-event",
+    "mcp",
+    "b2b-enrichment",
+    "email-hygiene",
+    "dns-spf-dmarc",
+    "tech-stack",
+    "ai-agents"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "domain-email-enricher",
+  "title": "B2B Domain, Email Hygiene & Tech-Stack Enricher",
+  "description": "Browserless Pay-Per-Event Actor & Standby MCP server for B2B domain enrichment, passive tech-stack fingerprinting, JSON-LD & contact extraction, and DNS-based email deliverability hygiene (MX/SPF/DMARC) without raw SMTP probing.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

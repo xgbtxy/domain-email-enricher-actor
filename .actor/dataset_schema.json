@@ -1,0 +1,72 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "recordType": {
+        "type": "string",
+        "title": "Record Type",
+        "description": "Either 'domain' for B2B domain enrichment or 'email' for email hygiene verification.",
+        "example": "domain"
+      },
+      "target": {
+        "type": "string",
+        "title": "Target Domain or Email",
+        "description": "Normalized domain name or email address.",
+        "example": "apify.com"
+      },
+      "title": {
+        "type": "string",
+        "title": "Homepage Title",
+        "description": "Extracted HTML <title> or OpenGraph title for domain records.",
+        "example": "Apify: Full-stack web scraping and data extraction platform"
+      },
+      "techStack": {
+        "type": "array",
+        "title": "Detected Tech Stack",
+        "description": "Passive technology fingerprints detected from HTML and response headers."
+      },
+      "emails": {
+        "type": "array",
+        "title": "Discovered Contact Emails",
+        "description": "Deduplicated public contact emails extracted from inspected pages."
+      },
+      "hygieneScore": {
+        "type": "integer",
+        "title": "DNS / Email Hygiene Score (0-100)",
+        "description": "Deliverability and authentication hygiene score based on MX, SPF, DMARC, and email flags.",
+        "example": 95
+      },
+      "error": {
+        "type": "string",
+        "title": "Error Message",
+        "description": "Present only when enrichment or verification failed (never charged)."
+      },
+      "checkedAt": {
+        "type": "string",
+        "title": "Checked Timestamp (ISO 8601)",
+        "description": "UTC timestamp when the record was produced.",
+        "example": "2026-12-12T03:00:00.000Z"
+      }
+    },
+    "required": ["recordType", "target", "checkedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["recordType", "target", "title", "hygieneScore", "checkedAt"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": { "label": "Type", "format": "text" },
+          "target": { "label": "Target", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "hygieneScore": { "label": "Hygiene Score", "format": "number" },
+          "checkedAt": { "label": "Checked At", "format": "date" }
+        }
+      }
+    }
+  }
+}

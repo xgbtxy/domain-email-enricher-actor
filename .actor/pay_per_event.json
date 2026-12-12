@@ -1,0 +1,17 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor Run Initialized",
+    "eventDescription": "Charged once per batch Actor run or valid Standby MCP tool call for input validation and session setup.",
+    "eventPriceUsd": 0.002
+  },
+  "domain-enriched": {
+    "eventTitle": "B2B Domain Enriched",
+    "eventDescription": "Charged once per public domain successfully enriched with DNS hygiene or website metadata, tech stack, and contact signals.",
+    "eventPriceUsd": 0.008
+  },
+  "email-checked": {
+    "eventTitle": "Email Hygiene Checked",
+    "eventDescription": "Charged once per email address checked for syntax, disposable/free-provider status, role-account flags, and MX/SPF/DMARC DNS hygiene.",
+    "eventPriceUsd": 0.005
+  }
+}

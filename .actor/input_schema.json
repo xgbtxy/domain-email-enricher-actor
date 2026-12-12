@@ -1,0 +1,73 @@
+{
+  "title": "B2B Domain & Email Hygiene Enricher Input",
+  "description": "Provide public B2B domains/URLs and/or email addresses to enrich with company metadata, passive tech-stack fingerprints, contact links, and DNS-based email deliverability hygiene (MX, SPF, DMARC).",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Target Domains or URLs",
+      "type": "array",
+      "description": "List of public B2B domains or HTTP/HTTPS URLs to enrich with homepage/contact metadata, JSON-LD schemas, social links, tech stack, and DNS hygiene.",
+      "editor": "stringList",
+      "prefill": ["apify.com", "https://stripe.com"],
+      "maxItems": 100,
+      "sectionCaption": "Targets",
+      "sectionDescription": "Provide at least one domain/URL or email address."
+    },
+    "emails": {
+      "title": "Target Email Addresses",
+      "type": "array",
+      "description": "List of email addresses to check for syntax validity, disposable/free-provider status, role-account flags, and MX/SPF/DMARC DNS deliverability hygiene.",
+      "editor": "stringList",
+      "prefill": ["support@apify.com"],
+      "maxItems": 200
+    },
+    "inspectPages": {
+      "title": "Inspect Public Web Pages",
+      "type": "boolean",
+      "editor": "checkbox",
+      "description": "Fetch homepage and optional /contact or /about pages to extract title, description, OpenGraph, JSON-LD, visible emails, social links, and passive tech-stack fingerprints.",
+      "default": true,
+      "sectionCaption": "Enrichment & Hygiene Options",
+      "sectionDescription": "Control HTTP page inspection and DNS verification."
+    },
+    "checkDns": {
+      "title": "Check DNS MX / SPF / DMARC",
+      "type": "boolean",
+      "editor": "checkbox",
+      "description": "Resolve MX records, SPF (v=spf1), and DMARC (_dmarc TXT v=DMARC1) via node:dns with DoH fallback (zero raw SMTP port-25 sockets).",
+      "default": true
+    },
+    "maxPagesPerDomain": {
+      "title": "Max Pages per Domain",
+      "type": "integer",
+      "editor": "number",
+      "description": "Maximum number of public pages to inspect per domain (homepage plus /contact and /about candidates).",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 5,
+      "unit": "pages"
+    },
+    "requestTimeoutMs": {
+      "title": "HTTP Request Timeout",
+      "type": "integer",
+      "editor": "number",
+      "description": "Per-request HTTP fetch timeout in milliseconds.",
+      "default": 10000,
+      "minimum": 1000,
+      "maximum": 30000,
+      "unit": "ms",
+      "sectionCaption": "Budget & Network",
+      "sectionDescription": "Network timeouts and Pay-Per-Event spend caps."
+    },
+    "maxTotalChargeUsd": {
+      "title": "Max Total Charge (USD Spend Cap)",
+      "type": "number",
+      "editor": "number",
+      "description": "Optional Pay-Per-Event / MCP spend cap in USD per run or request (0 = unlimited). Stops processing additional targets before exceeding this cap.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100
+    }
+  }
+}

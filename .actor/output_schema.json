@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "B2B Domain & Email Hygiene Enricher Output",
+  "description": "Structured dataset items for enriched domains and checked emails, plus a Pay-Per-Event run summary.",
+  "type": "object",
+  "properties": {
+    "enrichedResults": {
+      "type": "string",
+      "title": "Enriched Domains & Email Hygiene Dataset",
+      "description": "Dataset containing B2B domain profiles (tech stack, contacts, JSON-LD, DNS hygiene) and email hygiene reports.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary & PPE Charge Ledger",
+      "description": "Key-value store record summarizing domains enriched, emails checked, errors, and Pay-Per-Event charges.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}
